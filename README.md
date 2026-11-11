@@ -1,6 +1,6 @@
 # DreamCard
 
-## [💌 드림카드 바로가기](https://www.dream-card.co.kr/)
+## [💌 드림카드 바로가기](https://dreamcard-invite.vercel.app)
 
 ![](https://velog.velcdn.com/images/alice0751/post/62839ba3-5978-427b-841c-43dfff1ad93a/image.jpg)
 

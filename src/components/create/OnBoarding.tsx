@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import OnBoardingStepMotion from './OnBoardingStepMotion';
 import { MOBILE_VIEW_HEIGHT } from '@/constants/screenSize';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import useMediaQuery from '@/hooks/review/useMediaQuery';
 
 const ONBOARDING_MESSAGE_DATA: string[] = [

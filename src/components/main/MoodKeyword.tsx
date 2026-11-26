@@ -1,5 +1,5 @@
 import { MOOD_LIST } from '@/constants/invitationMoods';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { useState } from 'react';
 
 const MoodKeyword = () => {

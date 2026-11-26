@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { useDrag, useDrop } from 'react-dnd';
 
 type GalleryImageType = {

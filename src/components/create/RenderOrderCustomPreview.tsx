@@ -1,6 +1,6 @@
 'use client';
 import { useDragLayer } from 'react-dnd';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { useEffect, useState } from 'react';
 
 const RenderOrderCustomPreview = () => {

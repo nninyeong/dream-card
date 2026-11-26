@@ -1,6 +1,6 @@
 'use client';
 import { useGetAllImageReivews } from '@/hooks/queries/review/useGetAllImageReviews';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { useRouter } from 'next/navigation';
 import React, { useEffect, useState } from 'react';
 import useMediaQuery from '@/hooks/review/useMediaQuery';

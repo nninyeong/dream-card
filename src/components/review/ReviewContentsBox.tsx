@@ -1,6 +1,6 @@
 'use client';
 import { maskIdLastFour } from '@/utils/maskIdLastFour';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { useState } from 'react';
 import { User as SupabaseUser } from '@supabase/auth-js';
 type PropsType = {

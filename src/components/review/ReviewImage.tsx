@@ -2,7 +2,7 @@
 
 import { useReviewImage } from '@/hooks/queries/review/useGetReview';
 import { Review } from '@/types/review.types';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { ReviewImageLoading } from '../loading/ReviewLoading';

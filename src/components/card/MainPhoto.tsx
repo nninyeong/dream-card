@@ -1,6 +1,6 @@
 'use client';
 
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { ArchSvg, EllipseSvg } from '@/components/create/CustomSVG';
 import Sticker from '@/components/create/stickerInput/Sticker';
 import { forwardRef, useRef, useState } from 'react';

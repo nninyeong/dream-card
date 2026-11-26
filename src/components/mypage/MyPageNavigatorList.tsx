@@ -5,7 +5,7 @@ import { useReviewBottomSheetContext } from '@/provider/reviewBottomSheetProvide
 import { Notify } from 'notiflix';
 import ReviewCard from '../review/ReviewCard';
 import { useDownloadCsv } from '@/hooks/queries/mypage/useDownloadCsv';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 
 const MENU_LISTS = [
   { name: '결제내역' },

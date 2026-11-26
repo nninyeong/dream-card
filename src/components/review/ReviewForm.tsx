@@ -4,7 +4,7 @@ import { useForm, Controller, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { createClient } from '@/utils/supabase/client';
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { getUserInfo } from '@/utils/server-action';
 import { reviewInputSchema } from '@/lib/zod/reviewInputSchema';
 

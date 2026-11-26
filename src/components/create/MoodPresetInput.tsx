@@ -7,7 +7,7 @@ import { PRESETS } from '@/constants/invitationPresets';
 import { MOOD_PRESETS } from '@/constants/invitationMoodPresets';
 import { MOOD_LIST } from '@/constants/invitationMoods';
 import { Notify } from 'notiflix';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 
 const MoodPresetInput = () => {
   const { setValue } = useFormContext();

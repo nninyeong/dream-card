@@ -1,5 +1,5 @@
 'use client';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { useState } from 'react';
 
 const ReviewSlide = ({ images }: { images: string[] }) => {

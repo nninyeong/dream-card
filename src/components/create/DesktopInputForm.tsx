@@ -11,7 +11,7 @@ import {
   NAVIGATION_BUTTON_HALF_WIDTH,
   SUBMIT_BUTTON_MARGIN_RIGHT,
 } from '@/constants/invitationDesktopForm';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { createCardDesktopInputFormHeightMapper } from '@/utils/createCardFormHeightMapper';
 
 type DesktopInputPropsType = {

@@ -2,7 +2,7 @@
 import { formatDate } from '@/utils/formatDate';
 import { maskIdLastFour } from '@/utils/maskIdLastFour';
 import { getContentPreview, MAX_CONTENT_LENGTH } from '@/utils/getContentPreview';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { Review } from '@/types/review.types';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 
 const BrandingCarouselItem = ({ src, description }: { src: string; description: string }) => {
   return (

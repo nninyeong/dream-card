@@ -1,5 +1,5 @@
 import { StickerImage } from '@/types/stickerData.types';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { useFormContext, useWatch } from 'react-hook-form';
 
 type PropsType = {

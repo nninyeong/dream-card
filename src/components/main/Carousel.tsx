@@ -4,7 +4,7 @@ import { useAuthUserQuery } from '@/hooks/queries/review/useGetReview';
 import { useGetReviewCarouselQuery } from '@/hooks/queries/review/useGetReviewCarousel';
 import { formatDate } from '@/utils/formatDate';
 import { maskIdLastFour } from '@/utils/maskIdLastFour';
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { useEffect, useState } from 'react';
 import { CarouselLoading } from '../loading/CarouselLoading';
 

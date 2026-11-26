@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/ui/ImageWithFallback';
 import { getIsLogin } from '@/utils/supabase/server';
 import { redirect } from 'next/navigation';
 import { getUserInfo } from '@/utils/server-action';

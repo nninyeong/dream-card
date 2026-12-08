@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { UseFormReturn } from 'react-hook-form';
 import { useGetInvitationQuery } from '@/hooks/queries/invitation/useGetInvitationQuery';
 import { useUpdateInvitation } from '@/hooks/queries/invitation/useUpdateInvitation';
@@ -36,13 +36,20 @@ export const useInvitationFormActions = ({
   const prevFormDataRef = useRef<string>('');
   const { reset } = methods;
   const { data: existingInvitation } = useGetInvitationQuery();
-  const { mutate: updateInvitation } = useUpdateInvitation();
-  const { mutate: insertInvitation } = useInsertInvitation();
+  const updateInvitation = useUpdateInvitation();
+  const insertInvitation = useInsertInvitation();
   const queryClient = useQueryClient();
   const isDesktop = useMediaQuery('(min-width: 1440px)');
-  const { data: invitationCards } = useGetAllinvitationCard();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const { data: invitationCards } = useGetAllinvitationCard({ enabled: isAuthenticated });
   const invitationCard = invitationCards?.[0];
-  const invitationCardId = invitationCard?.id;
+
+  useEffect(() => {
+    const { data } = browserClient.auth.onAuthStateChange((_event, session) => {
+      setIsAuthenticated(Boolean(session?.user));
+    });
+    return () => data.subscription.unsubscribe();
+  }, []);
 
   useEffect(() => {
     if (existingInvitation === null) {
@@ -68,18 +75,18 @@ export const useInvitationFormActions = ({
 
     Notify.success('청첩장 생성을 시작합니다.');
 
+    const existingCardId = existingInvitation?.id ?? invitationCard?.id;
     if (existingInvitation === null) {
-      insertInvitation(invitationData);
+      await insertInvitation.mutateAsync(invitationData);
     } else {
-      updateInvitation(invitationData);
+      await updateInvitation.mutateAsync(invitationData);
+      if (existingCardId) await revalidateInvitation(existingCardId);
     }
-
-    const { isSuccess } = await revalidateInvitation(invitationCardId as string);
-    if (isSuccess) router.refresh();
 
     queryClient.invalidateQueries({ queryKey: QUERY_KEYS.invitation() });
     Notify.success('청첩장이 성공적으로 제출되었습니다.');
     router.push('/mypage');
+    if (existingInvitation !== null && existingCardId) router.refresh();
   };
 
   const handleDebouncedNext = debounce(async () => {
@@ -111,9 +118,9 @@ export const useInvitationFormActions = ({
         sessionStorage.setItem('invitationFormData', JSON.stringify(formData));
       } else {
         if (existingInvitation === null) {
-          insertInvitation(formData);
+          insertInvitation.mutate(formData);
         } else {
-          updateInvitation(formData);
+          updateInvitation.mutate(formData);
         }
       }
       prevFormDataRef.current = JSON.stringify(formData);

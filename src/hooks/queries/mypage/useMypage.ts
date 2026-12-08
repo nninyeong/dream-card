@@ -4,10 +4,11 @@ import { QUERY_KEYS } from '../queryKeys';
 import { deleteInvitationCard, getInvitationCard } from '@/utils/myPage';
 import { Notify } from 'notiflix';
 
-export const useGetAllinvitationCard = () => {
+export const useGetAllinvitationCard = ({ enabled }: { enabled: boolean } = { enabled: true }) => {
   return useQuery({
     queryKey: QUERY_KEYS.invitationCard(),
     queryFn: getInvitationCard,
+    enabled,
   });
 };
 
